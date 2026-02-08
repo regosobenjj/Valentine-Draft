@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Date Planner</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --dark: #590d22;
+            --warning: #c1121f;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .screen { display: none; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        img:hover { border-color: var(--primary); transform: scale(1.02); }
+
+        .btn-container { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-yes { background: var(--primary); color: white; }
+        .btn-no { background: #dee2e6; color: #495057; }
+        
+        /* Warning State */
+        .angry-mode { background-color: var(--warning) !important; animation: shake 0.2s infinite; }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px); }
+            20% { transform: translate(-3px, 0px); }
+            40% { transform: translate(3px, 2px); }
+            100% { transform: translate(1px, -1px); }
+        }
+    </style>
+</head>
+<body id="body">
+
+    <div class="card">
+        <div id="step1" class="screen active">
+            <h1>Will you be my Valentine? ❤️</h1>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="nextStep(2)">YES</button>
+                <button class="btn-no" onclick="triggerWarning()">NO</button>
+            </div>
+        </div>
+
+        <div id="step2" class="screen">
+            <h2>Where do you want to go?</h2>
+            <div class="btn-container">
+                <div onclick="nextStep(3, 'megamall')">
+                    <img src="Megamall.png" alt="Megamall">
+                    <p>Megamall</p>
+                </div>
+                <div onclick="nextStep(3, 'moa')">
+                    <img src="SMOA.jpg" alt="Mall of Asia">
+                    <p>Mall of Asia</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="step3-megamall" class="screen">
+            <h2>Pick an activity at Megamall!</h2>
+            <div class="btn-container">
+                <div onclick="finish('Archery')">
+                    <img src="Archery.avif" alt="Archery">
+                    <p>Archery</p>
+                </div>
+                <div onclick="finish('Bowling')">
+                    <img src="Bowling.jfif" alt="Bowling">
+                    <p>Bowling</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="step3-moa" class="screen">
+            <h2>Pick an activity at MOA!</h2>
+            <div class="btn-container">
+                <div onclick="finish('Amusement Park')">
+                    <img src="Amusement.jpg" alt="Amusement Park">
+                    <p>Amusement Park</p>
+                </div>
+                <div onclick="finish('Seaside Cruise')">
+                    <img src="_BLR7870.jpg" alt="Seaside Cruise">
+                    <p>Seaside Cruise</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="final" class="screen">
+            <h1 id="finalMessage">It's a date! 🌹</h1>
+            <p>I'll see you there!</p>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step, choice = '') {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            
+            if (step === 3) {
+                // Route to specific location activity
+                document.getElementById(`step3-${choice}`).classList.add('active');
+            } else {
+                document.getElementById(`step${step}`).classList.add('active');
+            }
+        }
+
+        function triggerWarning() {
+            const body = document.getElementById('body');
+            body.classList.add('angry-mode');
+            alert("⚠️ WARNING: YOU SELECTED THE WRONG BUTTON. PLEASE RECONSIDER IMMEDIATELY. 😡");
+            setTimeout(() => {
+                body.classList.remove('angry-mode');
+            }, 3000);
+        }
+
+        function finish(activity) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const final = document.getElementById('final');
+            final.classList.add('active');
+            document.getElementById('finalMessage').innerText = `It's a date for ${activity}! 🌹`;
+        }
+    </script>
+</body>
+</html>
